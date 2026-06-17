@@ -1,0 +1,441 @@
+/* SubmitReportPage.css
+   Visual direction: a municipal inspection-tag feel — cool slate paper,
+   ink-blue ink, a stamped "ticket" card for the AI result and final
+   confirmation. Numbered steps are a real sequence here (photo, location,
+   analyze, check duplicates, submit), so a connected step rail is honest
+   structure, not decoration.
+*/
+
+.report-page {
+  --ink: #1b2b44;
+  --paper: #eef0f0;
+  --card: #ffffff;
+  --line: #d7dbdb;
+  --muted: #5b6770;
+  --amber: #b8791f;
+  --amber-bg: #fbeed8;
+  --brick: #8a3527;
+  --brick-bg: #f6e3de;
+  --moss: #436250;
+  --moss-bg: #e1ebe3;
+
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  min-height: 100%;
+  padding: 32px 16px 64px;
+  display: flex;
+  justify-content: center;
+}
+
+.report-page * {
+  box-sizing: border-box;
+}
+
+.report-shell {
+  width: 100%;
+  max-width: 560px;
+}
+
+.report-eyebrow {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+
+.report-heading {
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0 0 28px;
+}
+
+/* --- step rail --- */
+
+.report-step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+  padding-bottom: 28px;
+}
+
+.report-step:not(:last-of-type)::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 32px;
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+
+.report-step-marker {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--card);
+  border: 2px solid var(--line);
+  color: var(--muted);
+  z-index: 1;
+}
+
+.report-step--active .report-step-marker {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.report-step--done .report-step-marker {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.report-step--pending {
+  opacity: 0.45;
+}
+
+.report-step-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-step-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 4px 0 12px;
+}
+
+.report-step-hint {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 12px;
+}
+
+/* --- buttons --- */
+
+.report-btn {
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 11px 18px;
+  border: 1.5px solid var(--ink);
+  background: #fff;
+  color: var(--ink);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.08s ease, background 0.15s ease;
+}
+
+.report-btn:hover:not(:disabled) {
+  background: #f3f4f4;
+}
+
+.report-btn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.report-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.report-btn--primary {
+  background: var(--ink);
+  color: #fff;
+}
+
+.report-btn--primary:hover:not(:disabled) {
+  background: #142133;
+}
+
+.report-btn--ghost {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.report-btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.report-btn:focus-visible,
+.report-input:focus-visible,
+.report-radio-card:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* --- photo --- */
+
+.report-photo-preview {
+  width: 100%;
+  max-height: 280px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  margin-bottom: 12px;
+  display: block;
+}
+
+.report-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+/* --- location method tabs --- */
+
+.report-tabs {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 12px;
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 3px;
+  width: fit-content;
+}
+
+.report-tab {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.report-tab--active {
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.report-address-box {
+  margin-bottom: 4px;
+  min-height: 44px;
+}
+
+.report-address-box gmp-place-autocomplete,
+.report-address-box gmpx-place-autocomplete {
+  width: 100%;
+}
+
+/* --- location --- */
+
+.report-coords {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  display: inline-block;
+}
+
+/* --- status text --- */
+
+.report-status-text {
+  font-size: 13px;
+  margin: 10px 0 0;
+}
+
+.report-status-text--error {
+  color: var(--brick);
+}
+
+.report-status-text--loading {
+  color: var(--muted);
+}
+
+.report-status-text--loading::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ink);
+  margin-right: 7px;
+  animation: report-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes report-pulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-status-text--loading::before {
+    animation: none;
+  }
+}
+
+/* --- severity badge --- */
+
+.report-badge {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.report-badge--low { background: var(--moss-bg); color: var(--moss); }
+.report-badge--medium { background: var(--amber-bg); color: var(--amber); }
+.report-badge--high { background: var(--brick-bg); color: var(--brick); }
+
+/* --- inspection-tag ticket (signature element) --- */
+
+.report-ticket {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 18px 18px 16px;
+  position: relative;
+  transform: rotate(-0.6deg);
+  box-shadow: 0 2px 0 var(--line);
+}
+
+.report-ticket::before {
+  content: "";
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+
+.report-ticket-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-left: 22px;
+}
+
+.report-ticket-issue {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 6px;
+}
+
+.report-ticket-desc {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin: 0;
+  line-height: 1.5;
+}
+
+.report-ticket-divider {
+  border: none;
+  border-top: 1px dashed var(--line);
+  margin: 14px 0;
+}
+
+.report-ticket-id {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.report-match-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 4px;
+}
+
+/* --- nearby reports list --- */
+
+.report-radio-card {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  text-align: left;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  margin-bottom: 10px;
+}
+
+.report-radio-card--selected {
+  border-color: var(--ink);
+  background: #f6f7f7;
+}
+
+.report-radio-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: var(--paper);
+}
+
+.report-radio-meta {
+  flex: 1;
+  min-width: 0;
+}
+
+.report-radio-title {
+  font-size: 13.5px;
+  font-weight: 600;
+  margin: 0 0 2px;
+}
+
+.report-radio-sub {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* --- confirmation --- */
+
+.report-confirm {
+  text-align: center;
+  padding-top: 40px;
+}
+
+.report-confirm-mark {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--moss);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  margin: 0 auto 16px;
+}
